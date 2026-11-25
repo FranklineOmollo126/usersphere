@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "744066061255",
+    "project_id": "myandroidloginsystem",
+    "storage_bucket": "myandroidloginsystem.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:744066061255:android:4c60821222521788f93fe2",
+        "android_client_info": {
+          "package_name": "com.example.login"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyqKhOUuGDDLisCa-4G7XCntnEL7kPVIg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
