@@ -11,6 +11,7 @@
         android:padding="24dp"
         android:gravity="center_vertical">
 
+        <!-- Page heading -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -20,6 +21,7 @@
             android:gravity="center"
             android:layout_marginBottom="25dp"/>
 
+        <!-- Full name -->
         <EditText
             android:id="@+id/etName"
             android:layout_width="match_parent"
@@ -29,6 +31,7 @@
             android:padding="14dp"
             android:layout_marginBottom="12dp"/>
 
+        <!-- Email -->
         <EditText
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
@@ -39,24 +42,67 @@
             android:padding="14dp"
             android:layout_marginBottom="12dp"/>
 
-        <EditText
-            android:id="@+id/etPassword"
+        <!-- Password with eye icon -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Password"
-            android:inputType="textPassword"
-            android:padding="14dp"
-            android:layout_marginBottom="12dp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
 
-        <EditText
-            android:id="@+id/etConfirmPassword"
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:padding="14dp"/>
+
+            <TextView
+                android:id="@+id/tvTogglePassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="👁"
+                android:textSize="22sp"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Show password"/>
+
+        </LinearLayout>
+
+        <!-- Confirm password with eye icon -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Confirm Password"
-            android:inputType="textPassword"
-            android:padding="14dp"
-            android:layout_marginBottom="20dp"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
 
+            <EditText
+                android:id="@+id/etConfirmPassword"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Confirm Password"
+                android:inputType="textPassword"
+                android:padding="14dp"/>
+
+            <TextView
+                android:id="@+id/tvToggleConfirmPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="👁"
+                android:textSize="22sp"
+                android:padding="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Show confirm password"/>
+
+        </LinearLayout>
+
+        <!-- Register button -->
         <Button
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
@@ -65,6 +111,7 @@
             android:textSize="16sp"
             android:padding="12dp"/>
 
+        <!-- Login link -->
         <TextView
             android:id="@+id/tvLogin"
             android:layout_width="match_parent"

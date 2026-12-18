@@ -11,7 +11,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -34,6 +35,8 @@ public class RegisterActivity extends AppCompatActivity {
     private EditText etPassword, etConfirmPassword;
     private Button btnRegister;
     private TextView tvLogin;
+    private TextView tvTogglePassword;
+    private TextView tvToggleConfirmPassword;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable timeoutRunnable;
@@ -52,10 +55,64 @@ public class RegisterActivity extends AppCompatActivity {
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         etConfirmPassword = findViewById(R.id.etConfirmPassword);
-
         btnRegister = findViewById(R.id.btnRegister);
         tvLogin = findViewById(R.id.tvLogin);
+        tvTogglePassword = findViewById(R.id.tvTogglePassword);
+        tvToggleConfirmPassword = findViewById(R.id.tvToggleConfirmPassword);
+        // Show or hide the main password
+        tvTogglePassword.setOnClickListener(v -> {
 
+            if (etPassword.getTransformationMethod()
+                    instanceof PasswordTransformationMethod) {
+
+                etPassword.setTransformationMethod(
+                        HideReturnsTransformationMethod.getInstance()
+                );
+
+                tvTogglePassword.setContentDescription("Hide password");
+
+            } else {
+
+                etPassword.setTransformationMethod(
+                        PasswordTransformationMethod.getInstance()
+                );
+
+                tvTogglePassword.setContentDescription("Show password");
+            }
+
+            etPassword.setSelection(etPassword.getText().length());
+        });
+
+
+// Show or hide the confirm password
+        tvToggleConfirmPassword.setOnClickListener(v -> {
+
+            if (etConfirmPassword.getTransformationMethod()
+                    instanceof PasswordTransformationMethod) {
+
+                etConfirmPassword.setTransformationMethod(
+                        HideReturnsTransformationMethod.getInstance()
+                );
+
+                tvToggleConfirmPassword.setContentDescription(
+                        "Hide confirm password"
+                );
+
+            } else {
+
+                etConfirmPassword.setTransformationMethod(
+                        PasswordTransformationMethod.getInstance()
+                );
+
+                tvToggleConfirmPassword.setContentDescription(
+                        "Show confirm password"
+                );
+            }
+
+            etConfirmPassword.setSelection(
+                    etConfirmPassword.getText().length()
+            );
+        });
         btnRegister.setOnClickListener(v -> registerUser());
 
         tvLogin.setOnClickListener(v -> {
@@ -236,6 +293,7 @@ public class RegisterActivity extends AppCompatActivity {
 
                     startActivity(intent);
                     finish();
+
                 })
                 .addOnFailureListener(e -> {
 

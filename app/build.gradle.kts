@@ -44,4 +44,6 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    implementation("com.cloudinary:cloudinary-android:3.1.3")
+    implementation("com.github.bumptech.glide:glide:4.16.0")
 }

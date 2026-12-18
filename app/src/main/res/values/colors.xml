@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- Default colours -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Primary brand colours -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#2196F3</color>
+
+    <!-- Background colours -->
+    <color name="screen_background">#F4F7FB</color>
+    <color name="card_background">#FFFFFFFF</color>
+
+    <!-- Text colours -->
+    <color name="text_primary">#222222</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_hint">#777777</color>
+
+    <!-- Status colours -->
+    <color name="success">#2E7D32</color>
+    <color name="warning">#EF6C00</color>
+    <color name="error">#D32F2F</color>
+
+    <!-- Interactive elements -->
+    <color name="button_background">#DCEEFF</color>
+    <color name="divider">#EEEEEE</color>
+
 </resources>

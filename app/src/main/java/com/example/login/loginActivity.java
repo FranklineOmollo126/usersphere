@@ -1,5 +1,6 @@
 package com.example.login;
-
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
@@ -17,6 +18,7 @@ public class loginActivity extends AppCompatActivity {
     EditText etEmail, etPassword;
     Button btnSubmit;
     TextView tvRegister;
+    TextView tvTogglePassword;
 
     // Firebase Authentication
     private FirebaseAuth mAuth;
@@ -105,14 +107,47 @@ public class loginActivity extends AppCompatActivity {
         });
 
         // Navigate to registration page
+
         tvRegister.setOnClickListener(v -> {
+        Intent intent = new Intent(
+                loginActivity.this,
+                RegisterActivity.class
+        );
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
 
-            Intent intent = new Intent(
-                    loginActivity.this,
-                    RegisterActivity.class
-            );
+        startActivity(intent);
+        finish();
 
-            startActivity(intent);
+        });
+        tvTogglePassword = findViewById(R.id.tvTogglePassword);
+
+        tvTogglePassword.setOnClickListener(v -> {
+
+            if (etPassword.getTransformationMethod()
+                    instanceof PasswordTransformationMethod) {
+
+                // Show password
+                etPassword.setTransformationMethod(
+                        HideReturnsTransformationMethod.getInstance()
+                );
+
+                tvTogglePassword.setContentDescription("Hide password");
+
+            } else {
+
+                // Hide password
+                etPassword.setTransformationMethod(
+                        PasswordTransformationMethod.getInstance()
+                );
+
+                tvTogglePassword.setContentDescription("Show password");
+            }
+
+            // Keep cursor at the end of the password
+            etPassword.setSelection(etPassword.getText().length());
         });
     }
 }

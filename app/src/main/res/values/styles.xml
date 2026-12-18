@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Main application text appearance -->
+    <style name="AppText">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Section headings -->
+    <style name="AppHeading" parent="AppText">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Screen titles -->
+    <style name="AppTitle" parent="AppText">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <!-- Descriptive text -->
+    <style name="AppDescription" parent="AppText">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+</resources>

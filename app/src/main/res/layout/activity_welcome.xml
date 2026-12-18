@@ -1,48 +1,363 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dashboardScrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
-    android:background="#FFFFFF">
+    android:background="@color/screen_background"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvWelcome"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Welcome!"
-        android:textSize="30sp"
-        android:textStyle="bold"
-        android:textColor="#2196F3"
-        android:layout_marginBottom="10dp"/>
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="You have successfully logged in."
-        android:textSize="18sp"
-        android:textColor="#333333"
-        android:gravity="center"
-        android:layout_marginBottom="35dp"/>
-    <TextView
-        android:id="@+id/tvEmail"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="user@example.com"
-        android:textSize="22sp"
-        android:textColor="#000000"
-        android:layout_marginBottom="20dp"/>
+        <!-- Dashboard heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MY DASHBOARD"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary_light"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="30dp"/>
+        <Button
+            android:id="@+id/btnRefreshDashboard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="REFRESH DASHBOARD"
+            android:textSize="12sp"
+            android:textColor="@color/primary"
+            android:backgroundTint="@color/button_background"
+            android:layout_gravity="end"
+            android:layout_marginBottom="16dp"/>
+        <ProgressBar
+            android:id="@+id/progressDashboardRefresh"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="end"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"/>
+        <TextView
+            android:id="@+id/tvLastRefreshed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Last refreshed: Not yet"
+            android:textSize="12sp"
+            android:textColor="@color/text_hint"
+            android:gravity="end"
+            android:layout_marginBottom="20dp"/>
 
-    <Button
-        android:id="@+id/btnLogout"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:text="LOG OUT"
-        android:textSize="18sp"
-        android:textColor="#FFFFFF"
-        android:backgroundTint="#2196F3"
-        android:padding="12dp"/>
+        <!-- Profile avatar -->
+        <ImageView
+            android:id="@+id/ivProfileAvatar"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="18dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:scaleType="centerCrop"
+            android:background="@drawable/profile_image_circle"
+            android:clipToOutline="true"
+            android:contentDescription="User profile photo"/>
 
-</LinearLayout>
+        <!-- Welcome message -->
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Welcome!"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#1565C0"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manage your account, update your profile and stay in control."
+            android:textSize="15sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_marginBottom="30dp"/>
+
+        <!-- Profile information heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PERSONAL INFORMATION"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Profile information card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/dashboard_card_bg"
+            android:elevation="3dp"
+            android:layout_marginBottom="25dp">
+
+            <!-- Email address -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EMAIL ADDRESS"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_hint"/>
+
+            <TextView
+                android:id="@+id/tvEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="user@example.com"
+                android:textSize="17sp"
+                android:textColor="@color/text_primary"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider"/>
+
+            <!-- Phone number -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PHONE NUMBER"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_hint"
+                android:paddingTop="16dp"/>
+
+            <TextView
+                android:id="@+id/tvPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Not provided"
+                android:textSize="17sp"
+                android:textColor="@color/text_primary"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider"/>
+
+            <!-- Account status -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ACCOUNT STATUS"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_hint"
+                android:paddingTop="16dp"/>
+
+            <TextView
+                android:id="@+id/tvAccountStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Active"
+                android:textSize="16sp"
+                android:textColor="@color/success"
+                android:textStyle="bold"
+                android:paddingTop="8dp"/>
+            <!-- Email verification status -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EMAIL VERIFICATION"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_hint"
+                android:paddingTop="16dp"/>
+
+            <TextView
+                android:id="@+id/tvEmailVerification"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Checking..."
+                android:textSize="16sp"
+                android:textColor="@color/warning"
+                android:textStyle="bold"
+                android:paddingTop="8dp"/>
+            <!-- Account creation date -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MEMBER SINCE"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_hint"
+                android:paddingTop="16dp"/>
+
+            <TextView
+                android:id="@+id/tvMemberSince"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Loading..."
+                android:textSize="16sp"
+                android:textColor="@color/text_primary"
+                android:paddingTop="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Profile completion card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/dashboard_card_bg"
+            android:elevation="3dp"
+            android:layout_marginBottom="25dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PROFILE COMPLETION"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#333333"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:id="@+id/tvProfileCompletion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0% Complete"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#1565C0"
+                android:layout_marginBottom="12dp"/>
+
+            <ProgressBar
+                android:id="@+id/progressProfileCompletion"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/primary_light"
+                android:progressBackgroundTint="@color/button_background"/>
+
+            <TextView
+                android:id="@+id/tvProfileCompletionHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Complete your profile to reach 100%."
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                android:layout_marginTop="12dp"/>
+
+        </LinearLayout>
+        <!-- Account Notifications Heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ACCOUNT NOTIFICATIONS"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Account Notifications Card -->
+        <LinearLayout
+            android:id="@+id/layoutAccountNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/dashboard_card_bg"
+            android:elevation="3dp"
+            android:layout_marginBottom="25dp">
+
+            <LinearLayout
+                android:id="@+id/layoutNotificationItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAccountNotifications"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="You have no new notifications."
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:lineSpacingExtra="6dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Quick Actions heading -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="QUICK ACTIONS"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Quick Actions card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/dashboard_card_bg"
+            android:elevation="3dp"
+            android:layout_marginBottom="25dp">
+
+            <Button
+                android:id="@+id/btnQuickEditProfile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="EDIT MY PROFILE"
+                android:textColor="#1565C0"
+                android:backgroundTint="@color/button_background"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnQuickSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ACCOUNT SETTINGS"
+                android:textColor="#1565C0"
+                android:backgroundTint="@color/button_background"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnQuickLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="LOG OUT"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="@color/error"/>
+
+        </LinearLayout>
+        <!-- Back to Top Button -->
+        <Button
+            android:id="@+id/btnBackToTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="BACK TO TOP ↑"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/primary"
+            android:layout_marginBottom="20dp"/>
+
+
+    </LinearLayout>
+
+</ScrollView>
